@@ -34,8 +34,8 @@ No browser extension, no account login, and no API keys required.
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/<your-username>/discord-music-rpc.git
-cd discord-music-rpc
+git clone https://github.com/D1pztype/discord-music-rcp.git
+cd discord-music-rcp
 ```
 
 ### 2. Install dependencies

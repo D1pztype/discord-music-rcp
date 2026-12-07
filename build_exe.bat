@@ -8,6 +8,8 @@ if not exist ".venv\Scripts\python.exe" (
 )
 .venv\Scripts\pip.exe install pyinstaller
 .venv\Scripts\pyinstaller.exe --noconfirm --onefile --windowed ^
+  --icon "assets\DiscordMusicRCP.ico" ^
+  --add-data "assets;assets" ^
   --collect-all winrt ^
   --collect-all webview ^
   --collect-all pythonnet ^

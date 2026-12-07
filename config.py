@@ -3,22 +3,49 @@
 from __future__ import annotations
 
 import json
+import sys
 import threading
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional
+from urllib.parse import quote
 
-APP_DIR = Path(__file__).resolve().parent
+# Writable directory for config.json & artwork_cache.json (next to .exe when frozen)
+if getattr(sys, "frozen", False):
+    APP_DIR = Path(sys.executable).resolve().parent
+    RESOURCE_DIR = Path(getattr(sys, "_MEIPASS", APP_DIR))
+else:
+    APP_DIR = Path(__file__).resolve().parent
+    RESOURCE_DIR = APP_DIR
+
 CONFIG_FILE = APP_DIR / "config.json"
 
-DEFAULT_DISCORD_CLIENT_ID = "{client_id}"  # Placeholder for the official shared app client ID
-DISCORD_OAUTH_URL = f"https://discord.com/oauth2/authorize?client_id={DEFAULT_DISCORD_CLIENT_ID}"
+DEFAULT_DISCORD_CLIENT_ID = "1579503985319215228"
+GITHUB_REPO_URL = "https://github.com/D1pztype/discord-music-rcp"
+
+
+def build_discord_oauth_url(host: str = "127.0.0.1", port: int = 8765) -> str:
+    redirect_uri = quote(f"http://{host}:{port}/auth/callback", safe="")
+    return (
+        f"https://discord.com/oauth2/authorize"
+        f"?client_id={DEFAULT_DISCORD_CLIENT_ID}"
+        f"&response_type=token"
+        f"&redirect_uri={redirect_uri}"
+        f"&scope=identify"
+    )
+
+
+DISCORD_OAUTH_URL = build_discord_oauth_url()
 
 
 @dataclass
 class AppConfig:
-    # Discord Application Client ID (defaults to the official shared app; users can also set a custom ID)
+    # Locked to the official shared Discord Application
     discord_client_id: str = DEFAULT_DISCORD_CLIENT_ID
+
+    # Logged-in Discord user profile (populated after OAuth2 Login)
+    # Keys: id, username, display_name, avatar_url
+    discord_user: Optional[dict[str, str]] = None
 
     # Sync state
     enabled: bool = True
@@ -32,10 +59,13 @@ class AppConfig:
     fetch_album_art: bool = True
     default_large_image: str = "https://music.youtube.com/img/favicon_144.png"
 
-    # App filtering:
-    # - filter_mode: "all" (track all media except ignored_apps)
-    #                or "allowlist" (track only apps matching allowed_apps)
-    filter_mode: str = "all"
+    # Customizable activity templates — placeholders: {title}, {artist}, {album}, {app}
+    activity_name_template: str = "{app}"
+    details_template: str = "{title}"
+    state_template: str = "by {artist}"
+    large_text_template: str = "{album}"
+
+    # Allowed music apps (allowlist)
     allowed_apps: list[str] = field(
         default_factory=lambda: [
             "chrome",
@@ -55,14 +85,6 @@ class AppConfig:
             "tidal",
             "deezer",
             "soundcloud",
-        ]
-    )
-    ignored_apps: list[str] = field(
-        default_factory=lambda: [
-            "discord",
-            "zoom",
-            "teams",
-            "obs",
         ]
     )
 

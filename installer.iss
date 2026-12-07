@@ -5,7 +5,7 @@
 #define MyAppName "Discord Music RPC"
 #define MyAppVersion "1.0.0"
 #define MyAppPublisher "Discord Music RPC Contributors"
-#define MyAppURL "https://github.com/<your-username>/discord-music-rpc"
+#define MyAppURL "https://github.com/D1pztype/discord-music-rcp"
 #define MyAppExeName "DiscordMusicRPC.exe"
 
 [Setup]
@@ -20,6 +20,7 @@ DefaultDirName={autopf}\{#MyAppName}
 DefaultGroupName={#MyAppName}
 AllowNoIcons=yes
 LicenseFile=LICENSE
+SetupIconFile=assets\DiscordMusicRCP.ico
 OutputDir=dist
 OutputBaseFilename=DiscordMusicRPC-Setup
 Compression=lzma2

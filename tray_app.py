@@ -6,16 +6,30 @@ import threading
 from typing import Callable
 
 import pystray
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageEnhance
+
+from config import RESOURCE_DIR
+
+ICON_PATH = RESOURCE_DIR / "assets" / "DiscordMusicRCP.ico"
 
 
 def _create_tray_image(active: bool = True) -> Image.Image:
-    """Generate a crisp 64x64 Discord-blurple music note icon."""
+    """Load DiscordMusicRCP.ico for the System Tray, with fallback."""
+    if ICON_PATH.is_file():
+        try:
+            img = Image.open(ICON_PATH).convert("RGBA").resize((64, 64), Image.LANCZOS)
+            if not active:
+                img = ImageEnhance.Color(img).enhance(0.15)
+                img = ImageEnhance.Brightness(img).enhance(0.75)
+            return img
+        except Exception:
+            pass
+
     size = 64
     img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
 
-    bg_color = (88, 101, 242, 255) if active else (116, 127, 141, 255)
+    bg_color = (114, 137, 218, 255) if active else (116, 127, 141, 255)
     draw.rounded_rectangle((4, 4, size - 4, size - 4), radius=14, fill=bg_color)
 
     white = (255, 255, 255, 255)
@@ -69,7 +83,7 @@ class TrayController:
         self._icon = pystray.Icon(
             "discord_music_rpc",
             _create_tray_image(active=self._is_enabled()),
-            "Discord Music RPC",
+            "Music RCP",
             menu,
         )
         self._thread = threading.Thread(target=self._icon.run, daemon=True)

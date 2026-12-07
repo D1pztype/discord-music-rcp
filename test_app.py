@@ -51,11 +51,7 @@ def main() -> None:
     assert _friendly_app_name("chrome.exe") == "YouTube Music / Chrome"
     assert _friendly_app_name("Spotify.exe") == "Spotify"
 
-    cfg_all = AppConfig(filter_mode="all", ignored_apps=["obs", "discord"])
-    assert _is_app_allowed("chrome.exe", cfg_all) is True
-    assert _is_app_allowed("obs64.exe", cfg_all) is False
-
-    cfg_allow = AppConfig(filter_mode="allowlist", allowed_apps=["spotify", "chrome"])
+    cfg_allow = AppConfig(allowed_apps=["spotify", "chrome"])
     assert _is_app_allowed("chrome.exe", cfg_allow) is True
     assert _is_app_allowed("notepad.exe", cfg_allow) is False
     print("[OK] Helper pembersih teks & filter aplikasi valid")
@@ -82,7 +78,16 @@ def main() -> None:
     app.dashboard.start()
     try:
         r_html = requests.get("http://127.0.0.1:18765/", timeout=3)
-        assert r_html.status_code == 200 and "Discord Music RPC" in r_html.text
+        assert r_html.status_code == 200 and "Music RCP" in r_html.text
+
+        r_logo = requests.get("http://127.0.0.1:18765/assets/Music%20RCP.png", timeout=3)
+        assert r_logo.status_code == 200 and len(r_logo.content) > 1000
+
+        r_ico = requests.get("http://127.0.0.1:18765/assets/DiscordMusicRCP.ico", timeout=3)
+        assert r_ico.status_code == 200 and len(r_ico.content) > 1000
+
+        r_cb = requests.get("http://127.0.0.1:18765/auth/callback", timeout=3)
+        assert r_cb.status_code == 200 and "access_token" in r_cb.text
 
         r_api = requests.get("http://127.0.0.1:18765/api/status", timeout=3)
         assert r_api.status_code == 200
@@ -98,7 +103,13 @@ def main() -> None:
     ctrl._rpc = dummy  # type: ignore[assignment]
     ctrl._connected_client_id = "1234567890"
 
-    cfg = AppConfig(discord_client_id="1234567890", fetch_album_art=False)
+    cfg = AppConfig(
+        discord_client_id="1234567890",
+        fetch_album_art=False,
+        activity_name_template="{title}",
+        details_template="{title} ({album})",
+        state_template="by {artist}",
+    )
     sample = MediaTrack(
         title="Every Summertime",
         artist="NIKI",
@@ -111,7 +122,9 @@ def main() -> None:
     )
     snap = ctrl.update_for_track(sample, cfg, force=True)
     assert snap is not None
-    assert snap["details"] == "Every Summertime"
+    assert snap["name"] == "Every Summertime"
+    assert snap["status_display_type"] == "DETAILS"
+    assert snap["details"] == "Every Summertime (Shang-Chi)"
     assert snap["state"] == "by NIKI"
     assert snap["activity_type"] == "LISTENING"
     assert "start" in snap and "end" in snap

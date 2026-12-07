@@ -112,19 +112,13 @@ def _map_status(status_val: int) -> str:
 
 def _is_app_allowed(app_id: str, cfg: AppConfig) -> bool:
     lower = (app_id or "").lower()
-    for ignored in cfg.ignored_apps:
-        token = ignored.strip().lower()
-        if token and token in lower:
-            return False
-
-    if cfg.filter_mode == "allowlist":
-        for allowed in cfg.allowed_apps:
-            token = allowed.strip().lower()
-            if token and token in lower:
-                return True
+    if not cfg.allowed_apps:
         return False
-
-    return True
+    for allowed in cfg.allowed_apps:
+        token = allowed.strip().lower()
+        if token and token in lower:
+            return True
+    return False
 
 
 async def _read_session(session) -> Optional[MediaTrack]:
