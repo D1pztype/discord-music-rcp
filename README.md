@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-# ![Discord RCP Logo](content\Music-RCP.png)
-=======
 # ![Discord RCP Logo](content/Music-RCP.png)
->>>>>>> 4415e2bc25e3dbd7cce2402ab7c2338b18f37aac
 # Discord Music RPC
 
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6?logo=windows)](https://www.microsoft.com/windows)
