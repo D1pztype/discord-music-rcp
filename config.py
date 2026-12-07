@@ -12,7 +12,7 @@ APP_DIR = Path(__file__).resolve().parent
 CONFIG_FILE = APP_DIR / "config.json"
 
 DEFAULT_DISCORD_CLIENT_ID = "1579503985319215228"
-DISCORD_OAUTH_URL = f"https://discord.com/oauth2/authorize?client_id={DEFAULT_DISCORD_CLIENT_ID}"
+DISCORD_OAUTH_URL = f"https://discord.com/oauth2/authorize?client_id=1579503985319215228&response_type=code&redirect_uri=https%3A%2F%2Fdiscord.com%2Foauth2%2Fauthorize%3Fclient_id%3D1579503985319215228&scope=identify+rpc.activities.write+rpc"
 
 
 @dataclass
