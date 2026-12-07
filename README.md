@@ -2,7 +2,7 @@
   <img src="assets/Music-RPC.png" alt="Music RPC" height="72" />
   <br /><br />
 
-  **Universal Discord Rich Presence for YouTube Music, Spotify, Apple Music, SoundCloud & more on Windows.**
+  **Universal Discord Rich Presence for YouTube Music, Spotify, Apple Music, SoundCloud & more on Windows. Currently in Indonesian language🇮🇩**
 
   [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://www.microsoft.com/windows)
   [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
