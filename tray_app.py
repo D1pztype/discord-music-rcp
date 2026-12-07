@@ -83,7 +83,7 @@ class TrayController:
         self._icon = pystray.Icon(
             "discord_music_rpc",
             _create_tray_image(active=self._is_enabled()),
-            "Music RCP",
+            "Music RPC",
             menu,
         )
         self._thread = threading.Thread(target=self._icon.run, daemon=True)

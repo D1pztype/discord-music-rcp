@@ -78,9 +78,9 @@ def main() -> None:
     app.dashboard.start()
     try:
         r_html = requests.get("http://127.0.0.1:18765/", timeout=3)
-        assert r_html.status_code == 200 and "Music RCP" in r_html.text
+        assert r_html.status_code == 200 and "Music RPC" in r_html.text
 
-        r_logo = requests.get("http://127.0.0.1:18765/assets/Music%20RCP.png", timeout=3)
+        r_logo = requests.get("http://127.0.0.1:18765/assets/Music-RPC.png", timeout=3)
         assert r_logo.status_code == 200 and len(r_logo.content) > 1000
 
         r_ico = requests.get("http://127.0.0.1:18765/assets/DiscordMusicRCP.ico", timeout=3)

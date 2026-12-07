@@ -96,7 +96,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Music RCP</title>
+  <title>Music RPC</title>
   <link rel="icon" type="image/x-icon" href="/assets/DiscordMusicRCP.ico" />
   <style>
     :root {
@@ -405,7 +405,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
   <div class="container">
     <header>
       <div class="brand-logo-wrap">
-        <img class="brand-logo" src="/assets/Music%20RCP.png" alt="Music RCP" />
+        <img class="brand-logo" src="/assets/Music-RPC.png" alt="Music RPC" />
       </div>
       <div class="header-actions">
         <div class="status-pill"><span id="rpcDot" class="dot"></span><span id="rpcStatus">Discord: Belum Terhubung</span></div>
