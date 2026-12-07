@@ -1,3 +1,4 @@
+# ![Discord RCP Logo](content\Music-RCP.png)
 # Discord Music RPC
 
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6?logo=windows)](https://www.microsoft.com/windows)
@@ -12,12 +13,12 @@ No browser extension, no account login, and no API keys required.
 
 ## Features
 
-- **Universal Media Detection (Windows SMTC)** — Reads media metadata directly from Windows System Media Transport Controls, working out of the box with browsers and desktop players.
-- **Native "Listening to" Status & Live Progress Bar** — Displays track title, artist, album, and real-time elapsed/remaining progress on your Discord profile.
-- **Automatic High-Res Album Cover Art** — Resolves album artwork automatically via public iTunes & Deezer search APIs with local JSON caching.
-- **"Listen on YouTube Music" Button** — Lets friends jump straight to the song you're listening to.
-- **System Tray + Local Web Dashboard** — Runs quietly in the Windows taskbar tray with a Discord-themed dashboard at `http://127.0.0.1:8765` for live preview, app allowlist/ignorelist filtering, and activity logs.
-- **Privacy-Friendly & Zero Hardcoded Secrets** — Personal settings (`config.json`) and artwork cache (`artwork_cache.json`) stay strictly local and are excluded from Git.
+- **Universal Media Detection (Windows SMTC)** - Reads media metadata directly from Windows System Media Transport Controls, working out of the box with browsers and desktop players.
+- **Native "Listening to" Status & Live Progress Bar** - Displays track title, artist, album, and real-time elapsed/remaining progress on your Discord profile.
+- **Automatic High-Res Album Cover Art** - Resolves album artwork automatically via public iTunes & Deezer search APIs with local JSON caching.
+- **"Listen on YouTube Music" Button** - Lets friends jump straight to the song you're listening to.
+- **System Tray + Local Web Dashboard** - Runs quietly in the Windows taskbar tray with a Discord-themed dashboard at `http://127.0.0.1:8765` for live preview, app allowlist/ignorelist filtering, and activity logs.
+- **Privacy-Friendly & Zero Hardcoded Secrets** - Personal settings (`config.json`) and artwork cache (`artwork_cache.json`) stay strictly local and are excluded from Git.
 
 ---
 
@@ -46,7 +47,7 @@ python -m venv .venv
 
 ### 3. Create your Discord Application Client ID (1 minute)
 1. Open the [Discord Developer Portal](https://discord.com/developers/applications).
-2. Click **New Application** and name it (e.g. **`YouTube Music`** — this name appears in `Listening to YouTube Music`).
+2. Click **New Application** and name it (e.g. **`YouTube Music`** - this name appears in `Listening to YouTube Music`).
 3. Copy the **Application ID** from *General Information*.
 
 ### 4. Run the app
@@ -56,7 +57,7 @@ Double-click **`start.bat`**, or run:
 ```
 1. The dashboard opens automatically at `http://127.0.0.1:8765`.
 2. Paste your **Discord Client ID** and click **Save / Simpan Pengaturan**.
-3. Play any song in YouTube Music (or any supported player) — your Discord profile updates automatically!
+3. Play any song in YouTube Music (or any supported player) - your Discord profile updates automatically!
 
 ---
 
