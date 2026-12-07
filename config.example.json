@@ -1,0 +1,40 @@
+{
+  "discord_client_id": "1579503985319215228",
+  "enabled": true,
+  "poll_interval_seconds": 2.0,
+  "show_when_paused": false,
+  "show_timestamps": true,
+  "show_listen_button": true,
+  "use_listening_activity_type": true,
+  "fetch_album_art": true,
+  "default_large_image": "https://music.youtube.com/img/favicon_144.png",
+  "filter_mode": "all",
+  "allowed_apps": [
+    "chrome",
+    "msedge",
+    "brave",
+    "firefox",
+    "opera",
+    "youtubemusic",
+    "ytmusic",
+    "music.youtube.com",
+    "spotify",
+    "applemusic",
+    "itunes",
+    "vlc",
+    "foobar2000",
+    "musicbee",
+    "tidal",
+    "deezer",
+    "soundcloud"
+  ],
+  "ignored_apps": [
+    "discord",
+    "zoom",
+    "teams",
+    "obs"
+  ],
+  "dashboard_host": "127.0.0.1",
+  "dashboard_port": 8765,
+  "open_dashboard_on_start": false
+}

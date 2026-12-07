@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build / Packaging (PyInstaller, wheels, etc.)
+build/
+dist/
+*.egg-info/
+*.spec
+
+# User-specific runtime config & cache (never commit personal settings)
+config.json
+artwork_cache.json
+*.log
+
+# Environment variables & secrets
+.env
+.env.*
+
+# IDE / Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
